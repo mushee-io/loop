@@ -1,0 +1,239 @@
+:root{
+  --bg-left:#f36422;
+  --bg-right:#f2a09a;
+  --panel:#f7efec;
+  --panel-line:#ead9d3;
+  --headline:#ef6d28;
+  --text:#827d7a;
+  --chip:#f8f1ee;
+  --shadow:0 18px 40px rgba(28,18,12,.08);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:Inter,system-ui,sans-serif;
+  background:linear-gradient(90deg,var(--bg-left) 0%, #ff8d77 24%, var(--bg-right) 100%);
+  color:#2b2624;
+}
+.page{
+  min-height:100%;
+  position:relative;
+  overflow:hidden;
+  padding:42px 52px;
+}
+.page::before{
+  content:"";
+  position:absolute; inset:0;
+  background:
+    radial-gradient(circle at 50% 6%, rgba(255,255,255,.40), transparent 26%),
+    radial-gradient(circle at 50% 55%, rgba(255,255,255,.12), transparent 45%);
+  pointer-events:none;
+}
+.shell{
+  position:relative;
+  z-index:1;
+  max-width:1850px;
+  margin:55px auto 0;
+  min-height:1120px;
+  background:linear-gradient(180deg, rgba(250,244,242,.93) 0%, rgba(248,240,238,.82) 100%);
+  border:1px solid rgba(255,255,255,.28);
+  border-radius:34px 34px 0 0;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.38);
+  backdrop-filter: blur(8px);
+}
+.topbar{
+  height:126px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 42px;
+  border-bottom:1px solid var(--panel-line);
+}
+.brand{
+  text-decoration:none;
+  display:flex;
+  align-items:center;
+  gap:18px;
+}
+.brand-mark{
+  width:58px;height:58px;border-radius:50%;
+  background:#ff6c19;
+  color:#fff;
+  display:grid;place-items:center;
+  font-weight:800;
+  font-size:42px;
+  line-height:1;
+  letter-spacing:-.04em;
+  font-family:Inter,system-ui,sans-serif;
+}
+.brand-text{
+  color:#f06c24;
+  font-weight:700;
+  font-size:32px;
+  letter-spacing:-.02em;
+}
+.nav{
+  display:flex;
+  align-items:center;
+  gap:42px;
+  font-size:18px;
+}
+.nav a{
+  color:#6d6865;
+  text-decoration:none;
+}
+.nav a:first-child{color:#f06c24}
+.cta{
+  margin-left:6px;
+  background:#211f22;
+  color:#fff !important;
+  border-radius:999px;
+  padding:18px 28px;
+  min-width:266px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  box-shadow:0 10px 24px rgba(16,12,12,.15);
+}
+.caret{font-size:22px; line-height:1; transform:translateY(-2px)}
+.hero{
+  text-align:center;
+  padding:42px 40px 74px;
+}
+.hero h1{
+  margin:18px 0 18px;
+  font-family:"Instrument Serif", Georgia, serif;
+  color:var(--headline);
+  font-size:76px;
+  line-height:.98;
+  font-weight:400;
+  letter-spacing:-.03em;
+}
+.hero p{
+  margin:0;
+  color:#86817d;
+  font-size:27px;
+  line-height:1.35;
+}
+.visual-wrap{
+  position:relative;
+  width:min(100%, 1180px);
+  height:650px;
+  margin:16px auto 8px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.visual-wrap::before{
+  content:"";
+  position:absolute;
+  width:92%;
+  height:92%;
+  border-radius:50%;
+  background:radial-gradient(circle at 50% 40%, rgba(255,209,185,.35) 0%, rgba(255,240,233,.08) 45%, rgba(255,255,255,0) 72%);
+  filter:blur(14px);
+}
+.ring{
+  position:relative;
+  width:1000px;
+  max-width:100%;
+  object-fit:contain;
+  filter: drop-shadow(0 35px 55px rgba(248,171,133,.20));
+  user-select:none;
+  -webkit-user-drag:none;
+}
+.pill-row{
+  margin:0 auto;
+  width:max-content;
+  display:flex;
+  gap:22px;
+}
+.pill-row span{
+  min-width:140px;
+  height:58px;
+  padding:0 24px;
+  border-radius:999px;
+  display:grid;
+  place-items:center;
+  background:rgba(250,244,242,.94);
+  border:1px solid rgba(234,224,220,.95);
+  color:#74728c;
+  font-size:17px;
+  box-shadow:0 10px 24px rgba(180,140,120,.05);
+}
+.bg-marks,.spark{pointer-events:none}
+.mark{
+  position:absolute;
+  opacity:.62;
+  animation:drift 11s ease-in-out infinite;
+  filter:blur(.2px);
+}
+.mark::before,.mark::after,.mark i{
+  content:"";
+  position:absolute;
+  left:50%; transform:translateX(-50%);
+  border-top:0;
+  border-left:10px solid transparent;
+  border-right:10px solid transparent;
+  border-bottom:0;
+}
+.mark::before{
+  inset:auto auto 0 50%;
+  width:100%; height:26%;
+  border-radius:0 0 999px 999px / 0 0 100% 100%;
+  border:6px solid rgba(255,237,198,.78);
+  border-top:none;
+}
+.mark::after{
+  inset:auto auto 16% 50%;
+  width:72%; height:20%;
+  border-radius:0 0 999px 999px / 0 0 100% 100%;
+  border:5px solid rgba(255,237,198,.72);
+  border-top:none;
+}
+.mark{
+  width:118px;height:88px;
+}
+.mark i{
+  display:none;
+}
+.mark.m1{left:-6px; top:505px; transform:scale(1.55); animation-delay:-2s}
+.mark.m2{left:257px; top:49px; transform:scale(.92); opacity:.3}
+.mark.m3{left:1484px; top:43px; transform:scale(.94); opacity:.38; animation-delay:-4s}
+.mark.m4{right:12px; top:34px; transform:scale(1.08); animation-delay:-1s}
+.mark.m5{left:309px; top:606px; transform:scale(.72); opacity:.42}
+.mark.m6{left:165px; top:438px; transform:scale(.75); opacity:.42; animation-delay:-3s}
+.mark.m7{right:321px; top:595px; transform:scale(.72); opacity:.42}
+.mark.m8{right:123px; top:438px; transform:scale(.9); opacity:.5; animation-delay:-5s}
+.mark.m9{right:8px; top:966px; transform:scale(1.1); opacity:.7}
+.mark.m10{left:-7px; top:273px; transform:scale(.72); opacity:.38}
+.spark{
+  position:absolute;
+  width:8px;height:8px;border-radius:50%;
+  background:rgba(255,248,228,.9);
+  box-shadow:0 0 14px rgba(255,249,230,.85);
+  animation:twinkle 5s ease-in-out infinite;
+}
+.s1{left:725px; top:18px}.s2{left:845px; top:31px; animation-delay:.7s}
+.s3{left:972px; top:15px; animation-delay:1.6s}.s4{left:1090px; top:26px; animation-delay:2.3s}
+.s5{left:1212px; top:12px; animation-delay:3.1s}.s6{left:1364px; top:21px; animation-delay:1.3s}
+.s7{left:1568px; top:35px; animation-delay:2.2s}.s8{left:1716px; top:24px; animation-delay:4s}
+@keyframes drift{
+  0%,100%{transform:translateY(0) scale(var(--scale,1))}
+  50%{transform:translateY(-12px) scale(var(--scale,1))}
+}
+@keyframes twinkle{
+  0%,100%{opacity:.4; transform:scale(.8)}
+  50%{opacity:1; transform:scale(1.2)}
+}
+.m1{--scale:1.55}.m2{--scale:.92}.m3{--scale:.94}.m4{--scale:1.08}.m5{--scale:.72}.m6{--scale:.75}.m7{--scale:.72}.m8{--scale:.9}.m9{--scale:1.1}.m10{--scale:.72}
+@media (max-width: 1400px){
+  .page{padding:24px}
+  .shell{margin-top:24px}
+  .hero h1{font-size:60px}
+  .hero p{font-size:22px}
+  .visual-wrap{height:540px}
+  .ring{width:850px}
+}
